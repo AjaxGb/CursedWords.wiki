@@ -1,5 +1,4 @@
-# CursedWordsTranslator.Request
-*scripts/translator.js*
+*From `scripts/translator.js`*
 
 An abstraction of a request in process. It is similar to an ES6 Promise, but with more emphasis on the process than on the result. Unlike a Promise, a Request can emit progress events and be aborted by external code.
 
@@ -13,6 +12,7 @@ An abstraction of a request in process. It is similar to an ES6 Promise, but wit
   - [`onsuccess(callback(result)) -> this`](#onsuccesscallbackresult---this)
   - [`onerror(callback(error)) -> this`](#onerrorcallbackerror---this)
   - [`onabort(callback()) -> this`](#onabortcallback---this)
+  - [`onfinalize(callback()) -> this`](#onfinalizecallback---this)
 
 ## Constructor
 
@@ -70,5 +70,12 @@ The method returns `this` for easy method chaining.
 ### `onabort(callback()) -> this`
 Adds a listener for the abortion of the request. The callback will be called as soon as the request is aborted.
 If the request has already been aborted, the callback will be called immediately (before the method returns).
+
+The method returns `this` for easy method chaining.
+
+### `onfinalize(callback()) -> this`
+Adds a listener for the success, error, or abortion of the request. The callback will be called as soon as the
+request has finalized in some way.
+If the request has already finalized, the callback will be called immediately (before the method returns).
 
 The method returns `this` for easy method chaining.
