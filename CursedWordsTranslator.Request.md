@@ -79,3 +79,18 @@ request has finalized in some way.
 If the request has already finalized, the callback will be called immediately (before the method returns).
 
 The method returns `this` for easy method chaining.
+
+Note: If both `onfinalize` and "specific" callbacks exist for an event, the order in which callbacks are called is
+entirely dependent on the order in which they were added, and not on the type of the callback. So, for example:
+```js
+someRequestReturningFunction()
+	.onfinalize(() => console.log("Callback 1 - Finalize"))
+	.onsuccess (() => console.log("Callback 2 - Success"))
+	.onfinalize(() => console.log("Callback 3 - Finalize"));
+```
+will print
+```
+Callback 1 - Finalize
+Callback 2 - Success
+Callback 3 - Finalize
+```
