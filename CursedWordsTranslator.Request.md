@@ -7,7 +7,7 @@ An abstraction of a request in process. It is similar to an ES6 Promise, but wit
 - [**Properties**](#properties)
   - [`state`](#state)
 - [**Methods**](#methods)
-  - [`abort()`](#abort)
+  - [`abort() -> changed`](#abort---changed)
   - [`onprogress(callback(info)) -> this`](#onprogresscallbackinfo---this)
   - [`onsuccess(callback(result)) -> this`](#onsuccesscallbackresult---this)
   - [`onerror(callback(error)) -> this`](#onerrorcallbackerror---this)
@@ -42,10 +42,11 @@ or `Request.ABORTED`.
 
 ## Methods
 
-### `abort()`
+### `abort() -> changed`
 Ends the request prematurely. If the executor provided a cancellation function, it will be called.
 
-It is an error to call this method after the request has already finalized.
+If the request was still in process, returns true. If the request was already aborted, returns false.
+If the request had already finalized in another way, throws an error.
 
 ### `onprogress(callback(info)) -> this`
 Adds a listener for progress updates. The callback will be called whenever the progress method that was
