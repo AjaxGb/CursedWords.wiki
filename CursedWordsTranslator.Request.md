@@ -8,7 +8,7 @@ An abstraction of a request in process. It is similar to an ES6 Promise, but wit
   - [`state`](#state)
 - [**Methods**](#methods)
   - [`abort()`](#abort)
-  - [`onprogress(callback(info)) -> this`](#onprogresscallbackinfo---this)
+  - [`onprogress(callback(...info)) -> this`](#onprogresscallbackinfo---this)
   - [`onsuccess(callback(result)) -> this`](#onsuccesscallbackresult---this)
   - [`onerror(callback(error)) -> this`](#onerrorcallbackerror---this)
   - [`onabort(callback()) -> this`](#onabortcallback---this)
@@ -28,8 +28,8 @@ It should return a function that can be called to stop the request.
     A function that can be called to end the request in success. Takes the result of the request.
   - `reject(error)` -
     A function that can be called to end the request in failure. Takes the error that caused the failure.
-  - `progress(info)` -
-    A function that can be called to send progress updates to listeners. Takes an arbitrary value to
+  - `progress(...info)` -
+    A function that can be called to send progress updates to listeners. Takes any arbitrary arguments to
 send to any listeners.
   - **Return value** -
     A function that can be called to cancel any ongoing processes associated with the request. Optional.
@@ -47,9 +47,9 @@ Ends the request prematurely. If the executor provided a cancellation function, 
 
 It is an error to call this method after the request has already finalized.
 
-### `onprogress(callback(info)) -> this`
+### `onprogress(callback(...info)) -> this`
 Adds a listener for progress updates. The callback will be called whenever the progress method that was
-passed to the executor is called, with the same info value.
+passed to the executor is called, with the same arguments.
 
 The method returns `this` for easy method chaining.
 
